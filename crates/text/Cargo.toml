@@ -10,7 +10,7 @@ publish = false
 
 [dependencies]
 kokoro-phonemes = { path = "../phonemes" }
-fancy-regex = "0.21"
+fancy-regex = "0.22"
 regex = "1.12"
 unicode-normalization = "0.1"
 unicode-segmentation = "=1.14.0"

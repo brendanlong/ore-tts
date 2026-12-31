@@ -8,6 +8,9 @@
 # Install with `cargo install --locked cargo-deny` (or `--root .tools` to keep it in the checkout).
 
 [graph]
+# The only platform we build and ship (see .cargo/config.toml); crates other platforms pull in,
+# like tokio's Windows-only windows-link, are never compiled.
+targets = ["x86_64-unknown-linux-gnu"]
 # Our own crates' dev-dependencies (tempfile, the reference reader) never ship, but they are
 # checked too: there is no reason to allow anything there we wouldn't allow in the binary.
 all-features = true
@@ -27,7 +30,6 @@ version = 2
 # (plan.md, "Licensing"), and that GPL comes only from our own espeak crates, listed below.
 allow = [
     "Apache-2.0",
-    "Apache-2.0 WITH LLVM-exception",
     "BSD-3-Clause",
     "MIT",
     "Unicode-3.0",
